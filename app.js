@@ -22,7 +22,7 @@ const Review = require("./routers/review.js");
 const userRouter = require("./routers/user.js");
 const methodoverride = require("method-override");
 const session = require("express-session") ;
-const MongoStore = require('connect-mongo').default;
+const {MongoStore} = require('connect-mongo');
 const flash = require("connect-flash");
 const passport = require("passport");
 const LocalStrategy = require("passport-local");
@@ -50,7 +50,7 @@ const store = MongoStore.create({
     touchAfter:24 * 3600,
 })
 
-store.on("error",()=>{
+store.on("error",(err)=>{
     console.log("Error in Mongo session store",err);
 })
 
